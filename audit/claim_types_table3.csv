@@ -1,0 +1,4 @@
+Claim_type,Scientific_target,Decisive_evidence,Inference_not_justified
+Provable advantage,Formal learning/complexity separation,Correct theorem with explicit assumptions and comparator,General near-term hardware deployment
+Empirical advantage,Predictive quality on a defined task set,"Competitive baseline, held-out results, appropriate uncertainty",Speed-up or task-universal improvement
+Practical advantage,End-to-end operational benefit,Hardware and complete comparable time/resource audit,A conclusion based solely on accuracy or simulation

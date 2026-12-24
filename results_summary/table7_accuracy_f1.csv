@@ -1,0 +1,9 @@
+Dataset,Classical_accuracy,QML_accuracy,Classical_F1,QML_F1
+Breast cancer,0.970,0.970,0.976,0.976
+Wine 0 vs 1,0.976,0.933,0.977,0.940
+Iris 1 vs 2,0.920,0.944,0.923,0.948
+Digits 0 vs 1,1.000,1.000,1.000,1.000
+Digits 4 vs 9,0.983,0.983,0.984,0.984
+Moons,0.910,0.867,0.907,0.867
+Circles,0.983,0.987,0.983,0.986
+Imbalanced tabular,0.800,0.770,0.651,0.613

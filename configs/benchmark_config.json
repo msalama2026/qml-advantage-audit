@@ -1,0 +1,166 @@
+{
+  "manuscript_title": "Benchmarking Simulated Quantum Kernels and Auditing Evidence Claims in Quantum Machine Learning",
+  "execution_date_reported": "2026-10-27",
+  "simulation_backend": "Exact CPU statevector simulation (primary benchmark); finite-shot and depolarizing noise sensitivity via Qiskit Aer (synthetic tasks: Circles and Moons)",
+  "license": "MIT",
+  "funding": {
+    "funder": "Deanship of Scientific Research, Vice Presidency for Graduate Studies and Scientific Research, King Faisal University, Saudi Arabia",
+    "grant_no": "266565"
+  },
+  "validation_protocol": {
+    "outer_splits": 5,
+    "outer_split_strategy": "stratified train/test split",
+    "outer_split_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "test_size_fraction": 0.25,
+    "inner_cv_folds": 3,
+    "inner_cv_strategy": "stratified k-fold within outer-training partition with fold-local standardization, PCA, and rescaling",
+    "primary_endpoint": "balanced_accuracy",
+    "secondary_endpoints": [
+      "accuracy",
+      "positive_class_f1"
+    ],
+    "paired_outer_evaluations": 40,
+    "model_family_outcomes_total": 240
+  },
+  "feature_pipeline": {
+    "standardization": "per-fold standard scaling learned on training data only",
+    "pca_dimensions_formula": "q = min(4, original_feature_count)",
+    "max_qubits": 4,
+    "quantum_input_rescaling_range": "[-pi/2, pi/2]",
+    "dual_tier_classical_control": [
+      "Strictly matched-feature classical baselines on the exact same q <= 4 PCA-compressed features",
+      "Unconstrained full-feature classical baselines on full standardized original feature space"
+    ]
+  },
+  "quantum_kernels": {
+    "families": [
+      "Separable product-phase feature map",
+      "Nearest-neighbour ZZ-interaction phase feature map"
+    ],
+    "kernel_definition": "K(x, z) = |<psi(x)|psi(z)>|^2",
+    "feature_map_scales": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "svm_penalty_C_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "classifier": "Precomputed-kernel SVM"
+  },
+  "classical_baselines": {
+    "matched_pca_features": [
+      "Logistic Regression",
+      "Gaussian RBF-SVM",
+      "Tuned Random Forest (100 trees)",
+      "XGBoost"
+    ],
+    "full_standardized_features": [
+      "Gaussian RBF-SVM",
+      "XGBoost"
+    ]
+  },
+  "nisq_sensitivity_analysis": {
+    "tasks": [
+      "Circles",
+      "Moons"
+    ],
+    "finite_shot_budgets_M": [
+      1024,
+      4096
+    ],
+    "single_qubit_depolarizing_error_p1": 0.001,
+    "two_qubit_depolarizing_error_p2": 0.01,
+    "diagonal_tikhonov_regularization_example_gamma": 0.0001
+  },
+  "statistical_analysis": {
+    "primary_unit_of_inference": "dataset (n = 8)",
+    "effect_definition": "Delta = balanced_accuracy(QML) - balanced_accuracy(classical) in percentage points",
+    "confidence_interval_method": "nonparametric bootstrap resampling the 8 dataset-level paired effects (95% CI)",
+    "exploratory_test": "exact two-sided Wilcoxon signed-rank test",
+    "reported_summary": {
+      "classical_mean_balanced_accuracy": 0.9358,
+      "quantum_mean_balanced_accuracy": 0.925,
+      "mean_diff_pp": -1.08,
+      "bootstrap_95_ci_pp": [
+        -2.71,
+        0.39
+      ],
+      "wilcoxon_p_value_exact": 0.3125
+    }
+  },
+  "datasets": [
+    {
+      "name": "Breast cancer",
+      "file": "datasets/breast_cancer.csv",
+      "source_type": "Measured",
+      "n": 240,
+      "input_features": 30,
+      "positive_class_pct": 62.9
+    },
+    {
+      "name": "Wine 0 vs 1",
+      "file": "datasets/wine_0_1.csv",
+      "source_type": "Measured",
+      "n": 130,
+      "input_features": 13,
+      "positive_class_pct": 54.6
+    },
+    {
+      "name": "Iris 1 vs 2",
+      "file": "datasets/iris_1_2.csv",
+      "source_type": "Measured",
+      "n": 100,
+      "input_features": 4,
+      "positive_class_pct": 50.0
+    },
+    {
+      "name": "Digits 0 vs 1",
+      "file": "datasets/digits_0_1.csv",
+      "source_type": "Measured",
+      "n": 240,
+      "input_features": 64,
+      "positive_class_pct": 50.4
+    },
+    {
+      "name": "Digits 4 vs 9",
+      "file": "datasets/digits_4_9.csv",
+      "source_type": "Measured",
+      "n": 240,
+      "input_features": 64,
+      "positive_class_pct": 50.0
+    },
+    {
+      "name": "Moons",
+      "file": "datasets/moons_synthetic.csv",
+      "source_type": "Synthetic",
+      "n": 240,
+      "input_features": 2,
+      "positive_class_pct": 50.0
+    },
+    {
+      "name": "Circles",
+      "file": "datasets/circles_synthetic.csv",
+      "source_type": "Synthetic",
+      "n": 240,
+      "input_features": 2,
+      "positive_class_pct": 50.0
+    },
+    {
+      "name": "Imbalanced tabular",
+      "file": "datasets/imbalanced_tabular_synthetic.csv",
+      "source_type": "Synthetic",
+      "n": 240,
+      "input_features": 12,
+      "positive_class_pct": 31.7
+    }
+  ]
+}

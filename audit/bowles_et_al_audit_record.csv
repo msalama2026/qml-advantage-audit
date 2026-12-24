@@ -1,0 +1,10 @@
+Target_study,Source_version,Criterion,Score,Max_applicable,Primary_source_location,Evidence_based_justification,Provisional_category
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Classical baseline fairness,2,3,Sec. II.2.4; IV,Classical SVC/MLP/CNN used and tuned; not exhaustive SOTA.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Hardware validation,N/A,N/A,Abstract; Sec. II.3,Explicit simulation benchmark; no hardware-advantage claim.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Data/task validity,1,3,Sec. III; Appendix E,160 controlled datasets from diverse procedures; limited natural-data realism.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Statistical robustness,2,3,Secs. IV-V; Appendix F,Five-fold CV and detailed benchmark results; limitations remain for intervals.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Claim-result alignment,3,3,"Abstract; Secs. I, V, VII",Result qualified as out-of-the-box and benchmark dependent.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Computational cost,2,3,Sec. II.4; Appendix A,Simulation restrictions described; no measured QPU total cost.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),Reproducibility,3,3,"Sec. II.3; Apps. C,E,F","Code link, architecture and task details made public.",B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),NISQ/scalability,2,3,Secs. II.4-V,Up to 18 simulated qubits; constraints described without deployment proof.,B (15/21 overall; single-assessor)
+"Bowles, Ahmed & Schuld (2024)",arXiv:2403.07059v2 (14 March 2024),TOTAL (7 applicable criteria),15,21,Table 8 (Manuscript),"Substantial evidence subject to natural-data realism, baseline breadth, independent replication, and external rubric validation limits.",B

@@ -1,0 +1,10 @@
+Dataset,Classical_balanced_accuracy,Simulated_QML_balanced_accuracy,Delta_QML_minus_classical_pp
+Breast cancer,0.971,0.971,+0.00
+Wine 0 vs 1,0.976,0.931,-4.44
+Iris 1 vs 2,0.920,0.943,+2.31
+Digits 0 vs 1,1.000,1.000,+0.00
+Digits 4 vs 9,0.983,0.983,+0.00
+Moons,0.910,0.867,-4.33
+Circles,0.983,0.987,+0.33
+Imbalanced tabular,0.744,0.719,-2.48
+Macro average,0.936,0.925,-1.08
